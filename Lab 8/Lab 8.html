@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f4f4f4;
+        }
+        .calc {
+            background: white;
+            padding: 20px;
+            width: 260px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        button {
+            width: 48%;
+            padding: 10px;
+            margin: 5px 1%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calc">
+    <h2>Simple Calculator</h2>
+
+    <input type="number" id="num1" placeholder="Enter first number">
+    <input type="number" id="num2" placeholder="Enter second number">
+
+    <button id="addBtn">Add</button>
+    <button id="subBtn">Subtract</button>
+    <button id="mulBtn">Multiply</button>
+    <button id="divBtn">Divide</button>
+
+    <h3 id="result">Result: </h3>
+</div>
+
+<script src="Lab 8.js"></script>
+</body>
+</html>
+

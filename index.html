@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyForm</title>
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #89f7fe, #66a6ff);
+        font-family: 'Arial', sans-serif;
+        color: black    ;
+        overflow: hidden;
+    }
+
+    #form-container {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        color: black;
+        border-radius: 20px;
+        padding: 40px 30px;
+        width: 360px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        animation: fadeIn 1.5s ease forwards;
+        opacity: 0;
+        transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    label {
+        color: #fff;
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="tel"] {
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border: none;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.25);
+        color: #000000;
+        font-size: 16px;
+        outline: none;
+        width: 100%;
+        box-sizing: border-box;
+        transition: background 0.3s, transform 0.3s;
+    }
+
+    input:focus {
+        background: rgba(255, 255, 255, 0.45);
+        transform: scale(1.02);
+    }
+
+    input[type="submit"] {
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: #fff;
+        font-size: 18px;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        width: 100%;
+    }
+
+    input[type="submit"]:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 20px rgba(255, 120, 180, 0.5);
+    }
+
+    #success-screen {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        font-size: 2em;
+        font-weight: bold;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 1s ease;
+        flex-direction: column;
+        text-align: center;
+        background: linear-gradient(135deg, #43e97b, #38f9d7);
+    }
+
+    #success-screen.show {
+        opacity: 1;
+        pointer-events: auto;
+        animation: scaleUp 0.7s ease forwards;
+    }
+
+    @keyframes scaleUp {
+        0% { transform: scale(0.8); }
+        100% { transform: scale(1); }
+    }
+
+</style>
+</head>
+<body>
+
+<div id="form-container">
+    <form id="MyForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <input type="submit" value="Submit">
+    </form>
+</div>
+
+<div id="success-screen">
+    🎉 Form Submitted Successfully! 🎉
+</div>
+
+<script>
+    const form = document.getElementById('MyForm');
+    const successScreen = document.getElementById('success-screen');
+    const formContainer = document.getElementById('form-container');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Simple validation
+        const name = document.getElementById('name').value.trim();
+        const age = document.getElementById('age').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+
+        if (!name || !age || !email || !phone) {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        if (isNaN(age) || age <= 0) {
+            alert("Please enter a valid age!");
+            return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            alert("Please enter a valid email!");
+            return;
+        }
+
+        const phonePattern = /^[0-9]{10,15}$/;
+        if (!phonePattern.test(phone)) {
+            alert("Please enter a valid phone number (10-15 digits)!");
+            return;
+        }
+
+        // Animate form out and show success
+        formContainer.style.transform = "scale(0.8)";
+        formContainer.style.opacity = "0";
+
+        setTimeout(() => {
+            formContainer.style.display = "none";
+            successScreen.classList.add('show');
+        }, 500);
+    });
+</script>
+
+</body>
+</html>
